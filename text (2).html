@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roblox Tax & DevEx Calculator (2026 Rates)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --accent: #22c55e;
+      --accent-hover: #16a34a;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+    }
+    .container { max-width: 680px; width: 100%; }
+    header { text-align: center; margin-bottom: 24px; }
+    header h1 { margin: 0 0 8px; font-size: 1.9rem; }
+    header p { color: var(--muted); margin: 0; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    h2 { margin-top: 0; font-size: 1.25rem; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.95rem; }
+    input, select {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+      font-size: 1.05rem;
+      margin-bottom: 14px;
+    }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .result-box {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      text-align: center;
+    }
+    .result-box span { display: block; color: var(--muted); font-size: 0.85rem; }
+    .result-box strong { display: block; font-size: 1.4rem; color: var(--accent); margin-top: 4px; }
+    .shop-banner {
+      background: linear-gradient(135deg, #1e293b, #064e3b);
+      border: 1px solid var(--accent);
+      text-align: center;
+    }
+    .coming-soon-badge {
+      display: inline-block;
+      background: #0f172a;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 8px;
+      margin-top: 10px;
+      font-size: 0.95rem;
+    }
+    .seo-text { color: var(--muted); font-size: 0.92rem; line-height: 1.6; }
+    @media (max-width: 500px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Roblox Tax & DevEx Calculator</h1>
+      <p>Instantly calculate Gamepass 30% marketplace tax and real-world DevEx payouts.</p>
+    </header>
+
+    <!-- CALCULATOR 1: ROBUX TAX -->
+    <section class="card">
+      <h2>1. Gamepass & Developer Product Tax (30% Fee)</h2>
+      <label for="taxMode">What do you want to calculate?</label>
+      <select id="taxMode" onchange="calculateTax()">
+        <option value="after">Check how much I keep (after 30% tax)</option>
+        <option value="before">Check price to set (before 30% tax)</option>
+      </select>
+
+      <label for="robuxTaxInput" id="taxInputLabel">Gamepass Sale Price (Robux)</label>
+      <input type="number" id="robuxTaxInput" value="100" min="1" oninput="calculateTax()" />
+
+      <div class="grid">
+        <div class="result-box">
+          <span id="taxResult1Label">You Receive (70%)</span>
+          <strong id="taxResult1">70 R$</strong>
+        </div>
+        <div class="result-box">
+          <span id="taxResult2Label">Roblox Tax (30%)</span>
+          <strong id="taxResult2">30 R$</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALCULATOR 2: DEVEX -->
+    <section class="card">
+      <h2>2. DevEx Cash-Out Calculator</h2>
+      <label for="devexRate">DevEx Rate Tier</label>
+      <select id="devexRate" onchange="calculateDevEx()">
+        <option value="0.0038">Standard Rate ($0.0038 / Robux)</option>
+        <option value="0.0054">Eligible U.S. 18+ Spend ($0.0054 / Robux)</option>
+        <option value="0.0035">Legacy Pre-Sept 2025 Balance ($0.0035 / Robux)</option>
+      </select>
+
+      <label for="devexInput">Earned Robux Amount (Minimum 30,000 to Cash Out)</label>
+      <input type="number" id="devexInput" value="30000" min="0" oninput="calculateDevEx()" />
+
+      <div class="grid">
+        <div class="result-box">
+          <span>Estimated Payout (USD)</span>
+          <strong id="usdOutput">$114.00</strong>
+        </div>
+        <div class="result-box">
+          <span>Approx. Payout (GBP £)</span>
+          <strong id="gbpOutput">£89.49</strong>
+        </div>
+      </div>
+      <p id="devexStatus" style="margin: 12px 0 0; font-size: 0.9rem; color: #22c55e; text-align: center;">
+        Eligible for DevEx minimum (30,000+ Earned Robux)
+      </p>
+    </section>
+
+    <!-- MONETISATION BANNER (COMING SOON) -->
+    <section class="card shop-banner">
+      <h2>Building a Roblox Game? Save 10+ Hours</h2>
+      <p style="margin: 0 0 8px;">
+        <strong>Roblox Studio Starter Script Pack</strong> (Auto-Saving Leaderboard, Sprint & Dash, Respawning Coin + Obby Checkpoints) — launching soon for £3!
+      </p>
+      <div class="coming-soon-badge">Starter Script Pack — Launching Soon (£3)</div>
+    </section>
+
+    <!-- HELPFUL TEXT FOR GOOGLE SEARCH RANKING -->
+    <section class="card seo-text">
+      <h2>How Roblox Marketplace Tax & DevEx Work</h2>
+      <p>
+        Whenever a player buys a Gamepass or Developer Product inside your experience, Roblox takes a standard <strong>30% marketplace fee</strong> and pays you <strong>70%</strong> (rounded down to the nearest whole Robux). If you want to receive an exact amount after tax, divide your target Robux by <code>0.7</code> and round up.
+      </p>
+      <p style="margin-bottom: 0;">
+        Once you accumulate at least <strong>30,000 Earned Robux</strong> (and meet Roblox age 13+ and tax form requirements), you can cash out via the Developer Exchange (DevEx) portal at the standard rate of <strong>$0.0038 USD per Robux</strong> ($114 USD per 30,000 Robux).
+      </p>
+    </section>
+  </div>
+
+  <script>
+    function calculateTax() {
+      const mode = document.getElementById("taxMode").value;
+      const val = Math.max(0, Math.floor(Number(document.getElementById("robuxTaxInput").value) || 0));
+
+      if (mode === "after") {
+        document.getElementById("taxInputLabel").textContent = "Gamepass Sale Price (Robux)";
+        document.getElementById("taxResult1Label").textContent = "You Receive (70%)";
+        document.getElementById("taxResult2Label").textContent = "Roblox Tax (30%)";
+        const earned = Math.floor(val * 0.7);
+        const tax = val - earned;
+        document.getElementById("taxResult1").textContent = earned.toLocaleString() + " R$";
+        document.getElementById("taxResult2").textContent = tax.toLocaleString() + " R$";
+      } else {
+        document.getElementById("taxInputLabel").textContent = "Target Robux You Want to Keep";
+        document.getElementById("taxResult1Label").textContent = "Set Price To";
+        document.getElementById("taxResult2Label").textContent = "Roblox Tax (30%)";
+        const priceToSet = Math.ceil(val / 0.7);
+        const tax = priceToSet - val;
+        document.getElementById("taxResult1").textContent = priceToSet.toLocaleString() + " R$";
+        document.getElementById("taxResult2").textContent = tax.toLocaleString() + " R$";
+      }
+    }
+
+    function calculateDevEx() {
+      const rate = Number(document.getElementById("devexRate").value);
+      const robux = Math.max(0, Math.floor(Number(document.getElementById("devexInput").value) || 0));
+      const usd = robux * rate;
+      const gbpEstimate = usd * 0.785; // Approximate USD to GBP conversion
+
+      document.getElementById("usdOutput").textContent = "$" + usd.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      document.getElementById("gbpOutput").textContent = "£" + gbpEstimate.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+      const status = document.getElementById("devexStatus");
+      if (robux >= 30000) {
+        status.style.color = "#22c55e";
+        status.textContent = "Eligible for DevEx minimum (30,000+ Earned Robux)";
+      } else {
+        const needed = 30000 - robux;
+        status.style.color = "#f59e0b";
+        status.textContent = "You need " + needed.toLocaleString() + " more Earned Robux to reach the 30,000 DevEx minimum.";
+      }
+    }
+
+    calculateTax();
+    calculateDevEx();
+  </script>
+</body>
+</html>
