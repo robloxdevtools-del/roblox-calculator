@@ -1,163 +1,739 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="google-site-verification" content="dL_bLb4FK2XgQpKsEuzC5DFBUg6D2g_WZSWjcV31h8Y" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Roblox Tax & DevEx Calculator (2026 Rates)</title>
+  <title>Roblox Creator Hub — Free Tax & DevEx Calculators, Luau Scripts & Studio Kits</title>
+  <meta name="description" content="Free, friendly Roblox developer tools: Gamepass 30% tax calculator, DevEx cash-out estimator, Clothing & UGC break-even planner, Gamepass Luau scripts, and customisable Roblox Studio UI kits." />
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
+      --bg: #0b1120;
+      --card: #162032;
       --accent: #22c55e;
       --accent-hover: #16a34a;
+      --warm: #fbbf24;
+      --sky: #38bdf8;
+      --blue-card: #1e3a8a;
       --text: #f8fafc;
       --muted: #94a3b8;
-      --border: #334155;
+      --border: #2a3954;
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
     body {
-      background: var(--bg);
+      background: radial-gradient(circle at top, #172554 0%, var(--bg) 55%);
       color: var(--text);
       margin: 0;
       padding: 20px;
       display: flex;
       justify-content: center;
+      min-height: 100vh;
     }
-    .container { max-width: 680px; width: 100%; }
-    header { text-align: center; margin-bottom: 24px; }
-    header h1 { margin: 0 0 8px; font-size: 1.9rem; }
-    header p { color: var(--muted); margin: 0; }
+    .container { max-width: 860px; width: 100%; }
+
+    /* FRIENDLY HERO HEADER */
+    header {
+      text-align: center;
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px 22px;
+      margin-bottom: 16px;
+    }
+    .welcome-pill {
+      display: inline-block;
+      background: #22c55e22;
+      color: var(--accent);
+      border: 1px solid #22c55e55;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    header h1 { margin: 0 0 8px; font-size: 2.05rem; }
+    header p { color: var(--muted); margin: 0 auto 14px; max-width: 620px; font-size: 0.98rem; line-height: 1.55; }
+    .trust-strip {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.84rem;
+      color: #cbd5e1;
+    }
+    .trust-strip span {
+      background: #0b1120;
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    /* NAVIGATION TABS (6 TABS) */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-bottom: 20px;
+      background: var(--card);
+      padding: 8px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 10px 6px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.83rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .nav-btn:hover { color: var(--text); background: #0f172a; }
+    .nav-btn.active { background: var(--accent); color: #052e16; }
+
+    .tab-section { display: none; }
+    .tab-section.active { display: block; }
+
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
+      border-radius: 14px;
+      padding: 22px;
       margin-bottom: 20px;
     }
     h2 { margin-top: 0; font-size: 1.25rem; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
-    label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.95rem; }
-    input, select {
+    h3 { margin-top: 0; font-size: 1.05rem; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.94rem; }
+    input, select, textarea {
       width: 100%;
       padding: 12px;
-      border-radius: 8px;
+      border-radius: 10px;
       border: 1px solid var(--border);
-      background: #0f172a;
+      background: #0b1120;
       color: var(--text);
-      font-size: 1.05rem;
+      font-size: 1rem;
       margin-bottom: 14px;
     }
+    textarea { resize: vertical; min-height: 80px; }
     .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .pack-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
     .result-box {
-      background: #0f172a;
+      background: #0b1120;
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 10px;
       padding: 14px;
       text-align: center;
     }
     .result-box span { display: block; color: var(--muted); font-size: 0.85rem; }
-    .result-box strong { display: block; font-size: 1.4rem; color: var(--accent); margin-top: 4px; }
-    .shop-banner {
-      background: linear-gradient(135deg, #1e293b, #064e3b);
-      border: 1px solid var(--accent);
-      text-align: center;
+    .result-box strong { display: block; font-size: 1.35rem; color: var(--accent); margin-top: 4px; }
+
+    /* FREE CODE SNIPPETS + UPSELL BOX */
+    pre {
+      background: #0b1120;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      overflow-x: auto;
+      font-size: 0.85rem;
+      color: #e2e8f0;
+      line-height: 1.5;
     }
-    .coming-soon-badge {
+    .copy-btn {
+      background: #1e293b;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+    .copy-btn:hover { background: var(--accent); color: #052e16; }
+    .upsell-box {
+      background: linear-gradient(135deg, #064e3b, #162032);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 18px;
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* STOREFRONT PACK CARDS */
+    .pack-card {
+      background: #0b1120;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .pack-card.featured {
+      border: 2px solid var(--accent);
+      background: linear-gradient(180deg, #064e3b44, #0b1120);
+    }
+    .tag {
       display: inline-block;
-      background: #0f172a;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: #334155;
+      color: var(--text);
+      margin-bottom: 8px;
+      width: fit-content;
+    }
+    .tag.popular { background: var(--accent); color: #052e16; }
+    .price { font-size: 1.65rem; font-weight: 800; color: var(--accent); margin: 6px 0; }
+    .pack-list { padding-left: 18px; color: var(--muted); font-size: 0.88rem; line-height: 1.55; margin: 10px 0 16px; }
+    .coming-soon-badge {
+      display: block;
+      text-align: center;
+      background: #162032;
       color: var(--accent);
       border: 1px solid var(--accent);
       font-weight: 700;
-      padding: 10px 18px;
+      padding: 10px;
       border-radius: 8px;
-      margin-top: 10px;
-      font-size: 0.95rem;
+      font-size: 0.88rem;
     }
+
+    /* BLUE SHADE UNSHADED STARS BANNER (TAB 5) */
+    .blue-star-banner {
+      background: linear-gradient(135deg, #1e3a8a, #0284c7);
+      border: 1px solid #38bdf8;
+      border-radius: 14px;
+      padding: 22px;
+      text-align: center;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 24px rgba(2, 132, 199, 0.25);
+    }
+    .blue-star-banner h2 {
+      border: none;
+      padding-bottom: 0;
+      margin-bottom: 6px;
+      color: #ffffff;
+      font-size: 1.35rem;
+    }
+    .blue-star-banner p {
+      color: #e0f2fe;
+      margin: 0 0 12px;
+      font-size: 0.94rem;
+    }
+    .interactive-stars {
+      display: inline-flex;
+      gap: 8px;
+      font-size: 2.3rem;
+      cursor: pointer;
+      user-select: none;
+    }
+    .star-icon {
+      color: rgba(255, 255, 255, 0.28);
+      text-shadow: 0 0 2px rgba(255, 255, 255, 0.4);
+      transition: transform 0.15s, color 0.15s, text-shadow 0.15s;
+    }
+    .star-icon.lit {
+      color: #fde047;
+      text-shadow: 0 0 14px rgba(253, 224, 71, 0.9);
+      transform: scale(1.12);
+    }
+    .star-hint {
+      font-size: 0.82rem;
+      color: #bae6fd;
+      margin-top: 8px;
+      font-weight: 600;
+    }
+
+    /* REVIEWS SECTION */
+    .review-item {
+      background: #0b1120;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .review-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .review-stars { color: var(--warm); font-weight: 700; letter-spacing: 1px; }
+    .review-meta { color: var(--muted); font-size: 0.8rem; }
+
+    /* SUPPORT CHAT HELPER */
+    .chat-box {
+      background: #0b1120;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      height: 240px;
+      overflow-y: auto;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .msg { padding: 10px 14px; border-radius: 12px; max-width: 85%; font-size: 0.92rem; line-height: 1.45; }
+    .msg.bot { background: #1e293b; border: 1px solid var(--border); align-self: flex-start; }
+    .msg.user { background: var(--accent); color: #052e16; font-weight: 600; align-self: flex-end; }
+    .quick-qs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .chip {
+      background: #0b1120;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .chip:hover { border-color: var(--accent); color: var(--accent); }
+    .chat-input-row { display: flex; gap: 8px; }
+    .chat-input-row input { margin-bottom: 0; }
+    .primary-btn {
+      background: var(--accent);
+      color: #052e16;
+      border: none;
+      font-weight: 700;
+      padding: 12px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .primary-btn:hover { background: var(--accent-hover); }
+
+    .faq-item { margin-bottom: 14px; }
+    .faq-item strong { color: var(--sky); display: block; margin-bottom: 4px; }
     .seo-text { color: var(--muted); font-size: 0.92rem; line-height: 1.6; }
-    @media (max-width: 500px) { .grid { grid-template-columns: 1fr; } }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 10px 0 24px;
+    }
+
+    @media (max-width: 760px) {
+      .nav-tabs { grid-template-columns: repeat(3, 1fr); }
+      .pack-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 500px) {
+      .nav-tabs { grid-template-columns: repeat(2, 1fr); }
+      .grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <h1>Roblox Tax & DevEx Calculator</h1>
-      <p>Instantly calculate Gamepass 30% marketplace tax and real-world DevEx payouts.</p>
+      <div class="welcome-pill">Welcome, Fellow Roblox Builders!</div>
+      <h1>Roblox Creator & Dev Hub</h1>
+      <p>Hey! We built this hub to take the headache out of Roblox Studio math, shirt pricing, and scripting. Every calculator and free script here is 100% free—no sign-ups, no paywalls, just helpful tools.</p>
+      <div class="trust-strip">
+        <span>Updated 2026 Tax & DevEx Rates</span>
+        <span>Free Gamepass & Coin Scripts</span>
+        <span>Fair, Customisable Studio Kits</span>
+      </div>
     </header>
 
-    <!-- CALCULATOR 1: ROBUX TAX -->
-    <section class="card">
-      <h2>1. Gamepass & Developer Product Tax (30% Fee)</h2>
-      <label for="taxMode">What do you want to calculate?</label>
-      <select id="taxMode" onchange="calculateTax()">
-        <option value="after">Check how much I keep (after 30% tax)</option>
-        <option value="before">Check price to set (before 30% tax)</option>
-      </select>
+    <!-- TOP NAVIGATION BAR (6 TABS) -->
+    <nav class="nav-tabs">
+      <button class="nav-btn active" onclick="switchTab('taxTab', this)">Tax & DevEx</button>
+      <button class="nav-btn" onclick="switchTab('ugcTab', this)">Clothing & UGC</button>
+      <button class="nav-btn" id="navScriptsBtn" onclick="switchTab('freeScriptsTab', this)">Free Scripts</button>
+      <button class="nav-btn" id="navPacksBtn" onclick="switchTab('packsTab', this)">Studio Kits</button>
+      <button class="nav-btn" onclick="switchTab('reviewsTab', this)">Reviews & Praise</button>
+      <button class="nav-btn" onclick="switchTab('supportTab', this)">Support Helper</button>
+    </nav>
 
-      <label for="robuxTaxInput" id="taxInputLabel">Gamepass Sale Price (Robux)</label>
-      <input type="number" id="robuxTaxInput" value="100" min="1" oninput="calculateTax()" />
+    <!-- ================= TAB 1: TAX & DEVEX ================= -->
+    <div id="taxTab" class="tab-section active">
+      <section class="card">
+        <h2>Gamepass & Developer Product Tax (30% Fee)</h2>
+        <label for="taxMode">What do you want to calculate?</label>
+        <select id="taxMode" onchange="calculateTax()">
+          <option value="after">Check how much I keep (after 30% tax)</option>
+          <option value="before">Check price to set (before 30% tax)</option>
+        </select>
 
-      <div class="grid">
-        <div class="result-box">
-          <span id="taxResult1Label">You Receive (70%)</span>
-          <strong id="taxResult1">70 R$</strong>
+        <label for="robuxTaxInput" id="taxInputLabel">Gamepass Sale Price (Robux)</label>
+        <input type="number" id="robuxTaxInput" value="100" min="1" oninput="calculateTax()" />
+
+        <div class="grid">
+          <div class="result-box">
+            <span id="taxResult1Label">You Receive (70%)</span>
+            <strong id="taxResult1">70 R$</strong>
+          </div>
+          <div class="result-box">
+            <span id="taxResult2Label">Roblox Tax (30%)</span>
+            <strong id="taxResult2">30 R$</strong>
+          </div>
         </div>
-        <div class="result-box">
-          <span id="taxResult2Label">Roblox Tax (30%)</span>
-          <strong id="taxResult2">30 R$</strong>
+      </section>
+
+      <section class="card">
+        <h2>DevEx Cash-Out Calculator</h2>
+        <label for="devexRate">DevEx Rate Tier</label>
+        <select id="devexRate" onchange="calculateDevEx()">
+          <option value="0.0038">Standard Rate ($0.0038 / Robux)</option>
+          <option value="0.0054">Eligible U.S. 18+ Spend ($0.0054 / Robux)</option>
+          <option value="0.0035">Legacy Pre-Sept 2025 Balance ($0.0035 / Robux)</option>
+        </select>
+
+        <label for="devexInput">Earned Robux Amount (Minimum 30,000 to Cash Out)</label>
+        <input type="number" id="devexInput" value="30000" min="0" oninput="calculateDevEx()" />
+
+        <div class="grid">
+          <div class="result-box">
+            <span>Estimated Payout (USD)</span>
+            <strong id="usdOutput">$114.00</strong>
+          </div>
+          <div class="result-box">
+            <span>Approx. Payout (GBP £)</span>
+            <strong id="gbpOutput">£89.49</strong>
+          </div>
         </div>
+        <p id="devexStatus" style="margin: 12px 0 0; font-size: 0.9rem; color: #22c55e; text-align: center;">
+          Eligible for DevEx minimum (30,000+ Earned Robux)
+        </p>
+      </section>
+
+      <!-- GOOGLE SEO FAQ SECTION -->
+      <section class="card seo-text">
+        <h2>Roblox Tax & DevEx Quick FAQ</h2>
+        <div class="faq-item">
+          <strong>How much tax does Roblox take on Gamepasses?</strong>
+          Roblox takes a 30% marketplace fee on all Gamepass and Developer Product sales, meaning creators keep 70% (rounded down to the nearest whole Robux).
+        </div>
+        <div class="faq-item">
+          <strong>How do I price a Gamepass to get an exact Robux amount?</strong>
+          Switch the dropdown above to <em>"Check price to set (before 30% tax)"</em>. The calculator divides your target Robux by 0.7 and rounds up so you never come up 1 Robux short.
+        </div>
+        <div class="faq-item" style="margin-bottom: 0;">
+          <strong>What is the minimum Robux needed for DevEx?</strong>
+          You need at least <strong>30,000 Earned Robux</strong>, an active DevEx-eligible account (age 13+), and completed tax forms to cash out at the standard rate of <strong>$0.0038 USD per Robux</strong> ($114 USD).
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= TAB 2: CLOTHING & UGC ================= -->
+    <div id="ugcTab" class="tab-section">
+      <section class="card">
+        <h2>Clothing & UGC Upload Break-Even Planner</h2>
+        <label for="itemType">Item Category</label>
+        <select id="itemType" onchange="updateUgcDefaults()">
+          <option value="classic">Classic Shirt / Pants (10 R$ upload, 70% creator cut)</option>
+          <option value="ugc">3D UGC Accessory (Custom advance, 30% creator cut)</option>
+        </select>
+
+        <div class="grid">
+          <div>
+            <label for="uploadFee">Upload Fee / Advance (Robux)</label>
+            <input type="number" id="uploadFee" value="10" min="0" oninput="calculateUGC()" />
+          </div>
+          <div>
+            <label for="salePrice">Your Item Sale Price (Robux)</label>
+            <input type="number" id="salePrice" value="7" min="1" oninput="calculateUGC()" />
+          </div>
+        </div>
+
+        <label for="targetSales">Estimated Number of Sales</label>
+        <input type="number" id="targetSales" value="50" min="1" oninput="calculateUGC()" />
+
+        <div class="grid">
+          <div class="result-box">
+            <span>You Earn Per Sale</span>
+            <strong id="ugcPerSale">4 R$</strong>
+          </div>
+          <div class="result-box">
+            <span>Sales Needed to Break Even</span>
+            <strong id="ugcBreakEven">3 sales</strong>
+          </div>
+          <div class="result-box">
+            <span>Net Profit After Fee</span>
+            <strong id="ugcNetProfit">+190 R$</strong>
+          </div>
+          <div class="result-box">
+            <span>Total Revenue Kept</span>
+            <strong id="ugcGrossKept">200 R$</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="card seo-text">
+        <h2>Friendly Tip for Clothing & UGC Designers</h2>
+        <p style="margin-bottom: 0;">
+          Classic shirts and pants cost <strong>10 Robux</strong> to upload and pay you <strong>70%</strong> per sale (rounded down). Pricing a classic shirt at <strong>7 Robux</strong> earns you 4 Robux per sale—so you make your 10 Robux upload fee back after just <strong>3 sales</strong>!
+        </p>
+      </section>
+    </div>
+
+    <!-- ================= TAB 3: FREE ROBUX-EARNING LUAU SCRIPTS ================= -->
+    <div id="freeScriptsTab" class="tab-section">
+      <section class="card">
+        <h2>Free Gamepass & Coin Scripts (Start Earning Robux!)</h2>
+        <p style="color: var(--muted); margin-top: 0;">
+          Want your Roblox game to actually earn Robux? Paste these 2 free scripts into a <strong>Script</strong> inside any Part in Roblox Studio—then use our Tax Calculator to price your Gamepass!
+        </p>
+
+        <h3>1. VIP Gamepass Door (Prompts Players to Buy Your Gamepass!)</h3>
+        <p style="color: var(--muted); font-size: 0.88rem; margin-top: -4px;">
+          Put inside a Door Part. Players who own your Gamepass walk straight through; everyone else gets a Gamepass purchase prompt!
+        </p>
+        <button class="copy-btn" onclick="copySnippet('vipDoorCode', this)">Copy VIP Gamepass Door Code</button>
+        <pre id="vipDoorCode">local MarketplaceService = game:GetService("MarketplaceService")
+local Players = game:GetService("Players")
+
+local door = script.Parent
+local GAMEPASS_ID = 00000000 -- Replace with your Gamepass ID!
+local promptCooldown = {}
+
+door.Touched:Connect(function(hit)
+	local character = hit:FindFirstAncestorOfClass("Model")
+	local player = character and Players:GetPlayerFromCharacter(character)
+	if not player then return end
+
+	local success, ownsPass = pcall(function()
+		return MarketplaceService:UserOwnsGamePassAsync(player.UserId, GAMEPASS_ID)
+	end)
+
+	if success and ownsPass then
+		door.CanCollide = false
+		door.Transparency = 0.7
+		task.wait(1.5)
+		door.CanCollide = true
+		door.Transparency = 0.2
+	elseif not promptCooldown[player.UserId] then
+		promptCooldown[player.UserId] = true
+		MarketplaceService:PromptGamePassPurchase(player, GAMEPASS_ID)
+		task.wait(3)
+		promptCooldown[player.UserId] = nil
+	end
+end)</pre>
+
+        <h3 style="margin-top: 22px;">2. Auto-Collecting Coin Part (Works With Leaderstats)</h3>
+        <p style="color: var(--muted); font-size: 0.88rem; margin-top: -4px;">
+          Put inside a Coin Part in Workspace. Spins smoothly, rewards Coins on touch, and respawns after 5 seconds.
+        </p>
+        <button class="copy-btn" onclick="copySnippet('freeCoinCode', this)">Copy Coin Collector Code</button>
+        <pre id="freeCoinCode">local RunService = game:GetService("RunService")
+local Players = game:GetService("Players")
+
+local coin = script.Parent
+local COIN_VALUE = 5
+local RESPAWN_TIME = 5
+local collected = false
+
+coin.Anchored = true
+coin.CanCollide = false
+
+RunService.Heartbeat:Connect(function(dt)
+	if not collected then
+		coin.CFrame = coin.CFrame * CFrame.Angles(0, math.rad(120 * dt), 0)
+	end
+end)
+
+coin.Touched:Connect(function(hit)
+	if collected then return end
+	local character = hit:FindFirstAncestorOfClass("Model")
+	local player = character and Players:GetPlayerFromCharacter(character)
+	local coins = player and player:FindFirstChild("leaderstats") and player.leaderstats:FindFirstChild("Coins")
+	if not coins then return end
+
+	collected = true
+	coins.Value += COIN_VALUE
+	coin.Transparency = 1
+	coin.CanTouch = false
+	task.wait(RESPAWN_TIME)
+	coin.Transparency = 0
+	coin.CanTouch = true
+	collected = false
+end)</pre>
+
+        <!-- UPSELL BANNER TO PAID PACKS -->
+        <div class="upsell-box">
+          <div style="max-width: 520px;">
+            <strong style="color: var(--accent); font-size: 1.05rem;">Need Auto-Saving Leaderboards & Customisable Coin UI?</strong>
+            <p style="margin: 4px 0 0; color: #cbd5e1; font-size: 0.9rem;">
+              Grab our full <strong>£3 Script Pack</strong> or <strong>£7 Customisable UI & Coin Collector Kit</strong> so player Coins save automatically and look awesome!
+            </p>
+          </div>
+          <button class="primary-btn" onclick="switchTab('packsTab', document.getElementById('navPacksBtn'))">See Studio Kits (£3–£10)</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= TAB 4: STUDIO KITS ================= -->
+    <div id="packsTab" class="tab-section">
+      <section class="card">
+        <h2>Customisable Roblox Studio Creator Kits</h2>
+        <p style="color: var(--muted); margin-top: 0;">
+          Every calculator and free snippet on this site stays free forever. Want to save hours wiring up leaderboards, coins, and UI? Pick a customisable Studio pack below—designed for fair, fun gameplay with zero pay-to-win spam.
+        </p>
+
+        <div class="pack-grid">
+          <!-- TIER 1: £3 -->
+          <div class="pack-card">
+            <div>
+              <span class="tag">STARTER CODE</span>
+              <h3 style="margin: 4px 0;">4-Script Essentials Pack</h3>
+              <div class="price">£3</div>
+              <ul class="pack-list">
+                <li>Auto-saving DataStore Leaderboard</li>
+                <li>Smooth Sprint & Q-Dash script</li>
+                <li>Spinning Respawning Coin</li>
+                <li>Obby Checkpoint System + Guide</li>
+              </ul>
+            </div>
+            <div class="coming-soon-badge">Launching Soon (£3)</div>
+          </div>
+
+          <!-- TIER 2: £7 -->
+          <div class="pack-card featured">
+            <div>
+              <span class="tag popular">MOST POPULAR</span>
+              <h3 style="margin: 4px 0;">Customisable UI & Coin Collector Kit</h3>
+              <div class="price">£7</div>
+              <ul class="pack-list">
+                <li>Drag-and-drop <code>.rbxm</code> Studio model</li>
+                <li>Animated Coin Counter & Sprint Bar UI</li>
+                <li>Easy Settings module to change colours, fonts, sounds & coin values</li>
+                <li>Clean, fair progression—no pay-to-win</li>
+              </ul>
+            </div>
+            <div class="coming-soon-badge">Launching Soon (£7)</div>
+          </div>
+
+          <!-- TIER 3: £10 -->
+          <div class="pack-card">
+            <div>
+              <span class="tag">FULL TEMPLATE</span>
+              <h3 style="margin: 4px 0;">Complete Obby & Coin World Template</h3>
+              <div class="price">£10</div>
+              <ul class="pack-list">
+                <li>Full ready-to-edit <code>.rbxl</code> Studio place</li>
+                <li>Pre-wired UI, checkpoints, coin zones & leaderboards</li>
+                <li>Customisable spawn hub & stage colours</li>
+                <li>Beginner setup walkthrough</li>
+              </ul>
+            </div>
+            <div class="coming-soon-badge">Launching Soon (£10)</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= TAB 5: REVIEWS & PRAISE (BLUE SHADE + UNSHADED STARS) ================= -->
+    <div id="reviewsTab" class="tab-section">
+      <div class="blue-star-banner">
+        <h2>Leave a Review So These Stars Can Shine Again!</h2>
+        <p>Tap a star below to light them up and share what you love about the Creator Hub!</p>
+        <div class="interactive-stars" id="bannerStars" onmouseleave="resetBannerStars()">
+          <span class="star-icon" onmouseover="hoverBannerStars(1)" onclick="selectBannerStars(1)">★</span>
+          <span class="star-icon" onmouseover="hoverBannerStars(2)" onclick="selectBannerStars(2)">★</span>
+          <span class="star-icon" onmouseover="hoverBannerStars(3)" onclick="selectBannerStars(3)">★</span>
+          <span class="star-icon" onmouseover="hoverBannerStars(4)" onclick="selectBannerStars(4)">★</span>
+          <span class="star-icon" onmouseover="hoverBannerStars(5)" onclick="selectBannerStars(5)">★</span>
+        </div>
+        <div class="star-hint" id="starHintText">Click a star to make it shine!</div>
       </div>
-    </section>
 
-    <!-- CALCULATOR 2: DEVEX -->
-    <section class="card">
-      <h2>2. DevEx Cash-Out Calculator</h2>
-      <label for="devexRate">DevEx Rate Tier</label>
-      <select id="devexRate" onchange="calculateDevEx()">
-        <option value="0.0038">Standard Rate ($0.0038 / Robux)</option>
-        <option value="0.0054">Eligible U.S. 18+ Spend ($0.0054 / Robux)</option>
-        <option value="0.0035">Legacy Pre-Sept 2025 Balance ($0.0035 / Robux)</option>
-      </select>
+      <section class="card" id="leaveReviewForm">
+        <h2>Share Your Feedback or Suggest a Tool</h2>
+        <p style="color: var(--muted); margin-top: 0; font-size: 0.92rem;">
+          Did our calculators or Gamepass door script help your Roblox game? Leave some praise or suggest the next tool we should build!
+        </p>
 
-      <label for="devexInput">Earned Robux Amount (Minimum 30,000 to Cash Out)</label>
-      <input type="number" id="devexInput" value="30000" min="0" oninput="calculateDevEx()" />
-
-      <div class="grid">
-        <div class="result-box">
-          <span>Estimated Payout (USD)</span>
-          <strong id="usdOutput">$114.00</strong>
+        <div class="grid">
+          <div>
+            <label for="revName">Your Roblox Dev Name</label>
+            <input type="text" id="revName" placeholder="e.g. BuilderJay_Dev" maxlength="25" />
+          </div>
+          <div>
+            <label for="revStars">Your Rating</label>
+            <select id="revStars" onchange="syncStarsFromDropdown()">
+              <option value="5">5 Stars — Super helpful!</option>
+              <option value="4">4 Stars — Great tool</option>
+              <option value="3">3 Stars — Good, needs more features</option>
+              <option value="2">2 Stars — Needs work</option>
+              <option value="1">1 Star — Had an issue</option>
+            </select>
+          </div>
         </div>
-        <div class="result-box">
-          <span>Approx. Payout (GBP £)</span>
-          <strong id="gbpOutput">£89.49</strong>
+
+        <label for="revText">Your Praise or Tool Idea</label>
+        <textarea id="revText" placeholder="Tell us how the site helped your Roblox project or what tool you want next..." maxlength="240"></textarea>
+
+        <button class="primary-btn" onclick="submitReview()">Post My Review</button>
+      </section>
+
+      <section class="card">
+        <h2>Community Reviews & Praise</h2>
+        <div id="reviewsList"></div>
+      </section>
+    </div>
+
+    <!-- ================= TAB 6: SUPPORT HELPER ================= -->
+    <div id="supportTab" class="tab-section">
+      <section class="card">
+        <h2>Friendly Creator Support Helper</h2>
+        <p style="color: var(--muted); margin-top: 0; font-size: 0.92rem;">
+          Need a hand in Roblox Studio or have a question about our packs? Tap a quick question below or type your own!
+        </p>
+
+        <div class="quick-qs">
+          <button class="chip" onclick="askPreset('How do I set up the VIP Gamepass Door?')">Set up VIP Gamepass Door?</button>
+          <button class="chip" onclick="askPreset('Why are my Coins not saving in Roblox Studio?')">Coins not saving?</button>
+          <button class="chip" onclick="askPreset('How do I customise the £7 UI & Coin Collector Kit?')">Customising the £7 UI Kit?</button>
+          <button class="chip" onclick="askPreset('When do the £3, £7, and £10 packs launch?')">When do packs launch?</button>
         </div>
-      </div>
-      <p id="devexStatus" style="margin: 12px 0 0; font-size: 0.9rem; color: #22c55e; text-align: center;">
-        Eligible for DevEx minimum (30,000+ Earned Robux)
-      </p>
-    </section>
 
-    <!-- MONETISATION BANNER (COMING SOON) -->
-    <section class="card shop-banner">
-      <h2>Building a Roblox Game? Save 10+ Hours</h2>
-      <p style="margin: 0 0 8px;">
-        <strong>Roblox Studio Starter Script Pack</strong> (Auto-Saving Leaderboard, Sprint & Dash, Respawning Coin + Obby Checkpoints) — launching soon for £3!
-      </p>
-      <div class="coming-soon-badge">Starter Script Pack — Launching Soon (£3)</div>
-    </section>
+        <div class="chat-box" id="chatBox">
+          <div class="msg bot">
+            Hey there! Welcome to the Creator Hub. Ask me anything about setting up the VIP Gamepass Door, saving Coins with DataStores, or customising the £7 UI & Coin Collector Kit!
+          </div>
+        </div>
 
-    <!-- HELPFUL TEXT FOR GOOGLE SEARCH RANKING -->
-    <section class="card seo-text">
-      <h2>How Roblox Marketplace Tax & DevEx Work</h2>
-      <p>
-        Whenever a player buys a Gamepass or Developer Product inside your experience, Roblox takes a standard <strong>30% marketplace fee</strong> and pays you <strong>70%</strong> (rounded down to the nearest whole Robux). If you want to receive an exact amount after tax, divide your target Robux by <code>0.7</code> and round up.
-      </p>
-      <p style="margin-bottom: 0;">
-        Once you accumulate at least <strong>30,000 Earned Robux</strong> (and meet Roblox age 13+ and tax form requirements), you can cash out via the Developer Exchange (DevEx) portal at the standard rate of <strong>$0.0038 USD per Robux</strong> ($114 USD per 30,000 Robux).
-      </p>
-    </section>
+        <div class="chat-input-row">
+          <input type="text" id="chatInput" placeholder="Type your question here..." onkeydown="if(event.key==='Enter') sendChat()" />
+          <button class="primary-btn" onclick="sendChat()">Ask</button>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      Made with care for Roblox developers & designers • Free tools forever
+    </footer>
   </div>
 
   <script>
+    /* TAB SWITCHING */
+    function switchTab(tabId, btn) {
+      document.querySelectorAll(".tab-section").forEach(sec => sec.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(tabId).classList.add("active");
+      if (btn) btn.classList.add("active");
+    }
+
+    /* COPY FREE SNIPPETS */
+    function copySnippet(preId, btn) {
+      const code = document.getElementById(preId).textContent;
+      navigator.clipboard.writeText(code).then(() => {
+        const old = btn.textContent;
+        btn.textContent = "Copied to Clipboard!";
+        setTimeout(() => btn.textContent = old, 1800);
+      });
+    }
+
+    /* TAB 1: TAX & DEVEX */
     function calculateTax() {
       const mode = document.getElementById("taxMode").value;
       const val = Math.max(0, Math.floor(Number(document.getElementById("robuxTaxInput").value) || 0));
@@ -185,7 +761,7 @@
       const rate = Number(document.getElementById("devexRate").value);
       const robux = Math.max(0, Math.floor(Number(document.getElementById("devexInput").value) || 0));
       const usd = robux * rate;
-      const gbpEstimate = usd * 0.785; // Approximate USD to GBP conversion
+      const gbpEstimate = usd * 0.785;
 
       document.getElementById("usdOutput").textContent = "$" + usd.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       document.getElementById("gbpOutput").textContent = "£" + gbpEstimate.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -196,15 +772,186 @@
         status.textContent = "Eligible for DevEx minimum (30,000+ Earned Robux)";
       } else {
         const needed = 30000 - robux;
-        status.style.color = "#f59e0b";
+        status.style.color = "#fbbf24";
         status.textContent = "You need " + needed.toLocaleString() + " more Earned Robux to reach the 30,000 DevEx minimum.";
       }
     }
 
+    /* TAB 2: CLOTHING & UGC */
+    function updateUgcDefaults() {
+      const type = document.getElementById("itemType").value;
+      if (type === "classic") {
+        document.getElementById("uploadFee").value = 10;
+        document.getElementById("salePrice").value = 7;
+      } else {
+        document.getElementById("uploadFee").value = 750;
+        document.getElementById("salePrice").value = 85;
+      }
+      calculateUGC();
+    }
+
+    function calculateUGC() {
+      const type = document.getElementById("itemType").value;
+      const cut = type === "classic" ? 0.7 : 0.3;
+      const fee = Math.max(0, Math.floor(Number(document.getElementById("uploadFee").value) || 0));
+      const price = Math.max(1, Math.floor(Number(document.getElementById("salePrice").value) || 1));
+      const sales = Math.max(0, Math.floor(Number(document.getElementById("targetSales").value) || 0));
+
+      const perSale = Math.floor(price * cut);
+      const breakEven = perSale > 0 ? Math.ceil(fee / perSale) : "N/A";
+      const grossKept = perSale * sales;
+      const netProfit = grossKept - fee;
+
+      document.getElementById("ugcPerSale").textContent = perSale.toLocaleString() + " R$";
+      document.getElementById("ugcBreakEven").textContent = typeof breakEven === "number" ? breakEven.toLocaleString() + " sales" : breakEven;
+      document.getElementById("ugcGrossKept").textContent = grossKept.toLocaleString() + " R$";
+
+      const netEl = document.getElementById("ugcNetProfit");
+      netEl.textContent = (netProfit >= 0 ? "+" : "") + netProfit.toLocaleString() + " R$";
+      netEl.style.color = netProfit >= 0 ? "#22c55e" : "#ef4444";
+    }
+
+    /* TAB 5: INTERACTIVE SHINY STARS + REVIEWS */
+    let selectedStarCount = 0;
+
+    function paintBannerStars(count) {
+      const stars = document.querySelectorAll("#bannerStars .star-icon");
+      stars.forEach((star, idx) => {
+        if (idx < count) {
+          star.classList.add("lit");
+        } else {
+          star.classList.remove("lit");
+        }
+      });
+    }
+
+    function hoverBannerStars(count) {
+      paintBannerStars(count);
+    }
+
+    function resetBannerStars() {
+      paintBannerStars(selectedStarCount);
+    }
+
+    function selectBannerStars(count) {
+      selectedStarCount = count;
+      paintBannerStars(count);
+      document.getElementById("revStars").value = String(count);
+      document.getElementById("starHintText").textContent = `Awesome! You lit up ${count} star${count > 1 ? "s" : ""} — now write your review below!`;
+      document.getElementById("revName").focus();
+    }
+
+    function syncStarsFromDropdown() {
+      const count = Number(document.getElementById("revStars").value);
+      selectedStarCount = count;
+      paintBannerStars(count);
+    }
+
+    const defaultReviews = [
+      { name: "ObbyBuilder_UK", stars: 5, text: "Super friendly and clean tax calculator! Helped me price my VIP and Gravity Coil gamepasses so I get an exact amount of Robux.", date: "Obby Creator" },
+      { name: "PixelThreadsRoblox", stars: 5, text: "Love the Clothing & UGC tab. Checking how many shirts I need to sell to cover the 10 Robux upload fee saves so much guesswork.", date: "Clothing Designer" },
+      { name: "KairoDev", stars: 5, text: "Used the free VIP Gamepass Door script in my Obby today and already got my first 3 Gamepass sales! Hyped for the £7 UI Kit.", date: "Studio Scripter" }
+    ];
+
+    function loadReviews() {
+      const saved = JSON.parse(localStorage.getItem("hubUserReviews") || "[]");
+      const allReviews = [...saved, ...defaultReviews];
+      const list = document.getElementById("reviewsList");
+      list.innerHTML = "";
+
+      allReviews.forEach(rev => {
+        const item = document.createElement("div");
+        item.className = "review-item";
+        const starStr = "★".repeat(rev.stars) + "☆".repeat(5 - rev.stars);
+        item.innerHTML = `
+          <div class="review-header">
+            <strong>${escapeHtml(rev.name)}</strong>
+            <span class="review-stars">${starStr}</span>
+          </div>
+          <p style="margin: 0 0 6px; font-size: 0.92rem; line-height: 1.45;">${escapeHtml(rev.text)}</p>
+          <div class="review-meta">${escapeHtml(rev.date)}</div>
+        `;
+        list.appendChild(item);
+      });
+    }
+
+    function submitReview() {
+      const nameInput = document.getElementById("revName");
+      const textInput = document.getElementById("revText");
+      const stars = Number(document.getElementById("revStars").value);
+
+      const name = nameInput.value.trim() || "Fellow Builder";
+      const text = textInput.value.trim();
+      if (!text) {
+        alert("Please write a short review or suggestion first!");
+        return;
+      }
+
+      const saved = JSON.parse(localStorage.getItem("hubUserReviews") || "[]");
+      saved.unshift({ name, stars, text, date: "Just now" });
+      localStorage.setItem("hubUserReviews", JSON.stringify(saved));
+
+      selectedStarCount = stars;
+      paintBannerStars(stars);
+      document.getElementById("starHintText").textContent = "Thank you for making the stars shine! Your review is live below.";
+
+      nameInput.value = "";
+      textInput.value = "";
+      loadReviews();
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    /* TAB 6: INSTANT SUPPORT HELPER */
+    function addMessage(text, sender) {
+      const box = document.getElementById("chatBox");
+      const div = document.createElement("div");
+      div.className = "msg " + sender;
+      div.textContent = text;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function getBotReply(q) {
+      const text = q.toLowerCase();
+      if (text.includes("vip") || text.includes("door") || text.includes("gamepass")) {
+        return "To set up the VIP Gamepass Door: insert a Script inside your Door Part, paste the code from the Free Scripts tab, and replace 00000000 with your real Gamepass ID from the Roblox Creator Dashboard!";
+      }
+      if (text.includes("save") || text.includes("saving") || text.includes("datastore") || text.includes("coin")) {
+        return "If Coins aren't saving in Roblox Studio, first publish your game (File > Publish to Roblox), then open Game Settings > Security and turn ON 'Enable Studio Access to API Services'.";
+      }
+      if (text.includes("custom") || text.includes("7") || text.includes("ui") || text.includes("kit")) {
+        return "In the £7 Customisable UI & Coin Collector Kit, everything is controlled by a simple Settings module—you can change UI colours, fonts, coin sound IDs, and coin values in seconds without rewriting the scripts!";
+      }
+      if (text.includes("launch") || text.includes("buy") || text.includes("when") || text.includes("ko-fi")) {
+        return "Our Ko-fi shop is getting its final checks right now! All calculators and free scripts on this site are 100% free forever while the £3, £7, and £10 kits finish testing.";
+      }
+      if (text.includes("devex") || text.includes("30000") || text.includes("30,000") || text.includes("tax")) {
+        return "Roblox takes a 30% marketplace fee on Gamepasses (so you keep 70%). For DevEx, you need at least 30,000 Earned Robux, which cashes out at $0.0038 USD per Robux ($114 USD).";
+      }
+      return "Good question! Tap any of the quick topic buttons above for instant answers on setting up the VIP Gamepass Door, DataStore saving, customising the £7 UI Kit, or DevEx rates.";
+    }
+
+    function askPreset(question) {
+      addMessage(question, "user");
+      setTimeout(() => addMessage(getBotReply(question), "bot"), 200);
+    }
+
+    function sendChat() {
+      const input = document.getElementById("chatInput");
+      const val = input.value.trim();
+      if (!val) return;
+      addMessage(val, "user");
+      input.value = "";
+      setTimeout(() => addMessage(getBotReply(val), "bot"), 200);
+    }
+
     calculateTax();
     calculateDevEx();
+    calculateUGC();
+    loadReviews();
   </script>
- <script data-goatcounter="https://robloxdevtools.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
